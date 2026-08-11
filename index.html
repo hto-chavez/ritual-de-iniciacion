@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ritual de Iniciación — Primer Grado — Hermes No. 49</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3a2e1a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Iniciación 1er Gr.">
+<style>
+:root{
+  --bg:#f7f5f2; --panel:#fff; --ink:#2b2620; --muted:#6b6255;
+  --gold:#9c7a2e; --line:#e3ddd0;
+  --venm:#6b3fa0; --vig1:#1e6091; --vig2:#1e8091; --exp:#2f7a3d;
+  --guard:#7a5230; --sec:#a05a1e; --tes:#8a6d00; --orad:#8a2e5c;
+  --cer:#b0632f; --portest:#b5651d; --pastmaster:#4a5859; --hosp:#6b8e23; --dip:#b8452f;
+  --todos:#444; --profano:#222;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Georgia","Iowan Old Style",serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#3a2e1a,#5a4423);color:#f3ead9;padding:24px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.5rem;letter-spacing:.03em}
+header p{margin:0;font-size:.9rem;opacity:.85;font-family:Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 90px}
+
+/* Barra de progreso, siempre visible, muy delgada */
+#progressWrap{position:fixed;top:0;left:0;right:0;z-index:101;height:4px;background:rgba(0,0,0,.08)}
+#progressBar{height:100%;width:0%;background:var(--gold);transition:width .1s linear}
+#progressLabel{position:fixed;top:8px;right:10px;z-index:101;background:#3a2e1a;color:#f3ead9;font-family:Arial,sans-serif;font-size:.72rem;padding:3px 9px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Barra de selección de puestos: fija, pero se repliega al bajar y reaparece al subir */
+#rolebar{position:fixed;top:4px;left:0;right:0;z-index:50;background:#fffaf0;border-bottom:2px solid var(--gold);padding:10px 14px;font-family:Arial,sans-serif;transform:translateY(0);transition:transform .25s ease}
+#rolebar.hide{transform:translateY(-110%)}
+#rolebar .rb-title{font-size:.78rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+#rolebar .rb-title button{font-family:Arial,sans-serif;font-size:.72rem;background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--muted)}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:14px;border:1.5px solid var(--c);color:var(--c);background:#fff;cursor:pointer;user-select:none;white-space:nowrap}
+.chip.on{background:var(--c);color:#fff}
+/* Espaciador para que el contenido no quede oculto tras la barra de progreso */
+#topSpacer{height:4px}
+
+.notice{background:#fff4de;border:1px solid #e8cf9a;border-radius:8px;padding:14px 18px;margin:18px 0;font-family:Arial,sans-serif;font-size:.86rem;color:#5a4423}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:20px 0;font-family:Arial,sans-serif}
+nav.toc h2{font-family:Georgia,serif;font-size:1.05rem;margin:0 0 10px;color:var(--gold)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;gap:24px}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:.88rem}
+nav.toc a:hover{text-decoration:underline;color:var(--gold)}
+
+section.fase{margin-top:34px}
+section.fase h2{font-family:Arial,sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--gold);padding:10px 16px;border-radius:8px 8px 0 0;margin:0}
+.fase-body{background:var(--panel);border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:18px 20px}
+.subfase{font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);margin:22px 0 4px;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:4px}
+
+.linea{margin:12px 0;padding:6px 6px 6px 14px;border-left:4px solid var(--c);border-radius:0 6px 6px 0;transition:background .15s}
+.linea .quien{font-family:Arial,sans-serif;font-weight:bold;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;display:block;color:var(--c)}
+.linea .texto{font-size:1rem}
+.linea.accion{background:#fbf3e6;border-left-style:dashed;font-family:Arial,sans-serif;font-size:.87rem;color:#5a4423}
+.linea.accion .quien{color:#8a5a00}
+
+.linea.destacado{background:#fff6bf;box-shadow:inset 3px 0 0 0 var(--c);border-left-width:7px}
+.linea.accion.destacado{background:#ffedb0}
+.loc{display:inline-block;font-family:Arial,sans-serif;font-size:.72rem;color:#fff;background:#7a8a6b;padding:2px 8px;border-radius:10px;margin-bottom:5px}
+.loc::before{content:"📍 "}
+
+/* Panel de candidatos */
+#candpanel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0;font-family:Arial,sans-serif}
+#candpanel h3{margin:0 0 8px;font-family:Georgia,serif;font-size:1rem;color:var(--gold)}
+#candpanel p.hint{margin:0 0 12px;font-size:.82rem;color:var(--muted)}
+.cand-row{display:flex;gap:8px;margin-bottom:8px}
+.cand-row input{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.9rem}
+.cand-row button{border:none;background:#d9534f;color:#fff;border-radius:6px;width:34px;cursor:pointer;font-size:1rem}
+.cand-actions{display:flex;gap:10px;margin-top:8px}
+.cand-actions button{font-family:Arial,sans-serif;font-size:.85rem;padding:7px 14px;border-radius:6px;border:1px solid var(--gold);background:#fff;color:var(--gold);cursor:pointer}
+.cand-actions button.primary{background:var(--gold);color:#fff}
+
+.top-btn{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:Arial,sans-serif;z-index:60}
+@media print{ .top-btn,nav.toc,#rolebar,#progressWrap,#progressLabel{display:none} body{background:#fff;padding-top:0 !important} section.fase h2{background:#eee;color:#000} }
+</style>
+</head>
+<body>
+
+<div id="progressWrap"><div id="progressBar"></div></div>
+<div id="progressLabel">0% — Inicio</div>
+
+<div id="rolebar">
+  <div class="rb-title"><span>Destaca tu(s) puesto(s) — se ilumina lo que te toca decir o actuar</span><button id="clearBtn" type="button">Limpiar</button></div>
+  <div id="chips"></div>
+</div>
+
+<header>
+  <h1>RITUAL DE INICIACIÓN — PRIMER GRADO</h1>
+  <p>Resp∴ Log∴ Simb∴ "Hermes" No. 49</p>
+</header>
+
+<div class="wrap">
+
+<div class="notice">
+  <b>Cómo usar esta versión.</b> Toca uno o varios puestos en la barra superior (queda fija al hacer scroll). Todo lo que ese puesto dice o actúa se resalta en amarillo a lo largo del ritual. Puedes marcar varios a la vez si vas a cubrir más de un cargo por falta de Hermanos. El texto que se pronuncia se conserva literal, tal como está en el guión oficial de la Logia; las cajas de fondo punteado son acciones y movimientos en el Templo, no parlamentos. Las etiquetas verdes con 📍 indican dónde se ubican o hacia dónde se desplazan los puestos en ese momento.
+</div>
+
+<div id="candpanel">
+  <h3>Candidato(s) a iniciarse</h3>
+  <p class="hint">Agrega uno o varios nombres. El texto del ritual ajusta automáticamente singular/plural ("el candidato" / "los candidatos") e inserta los nombres donde el guión los menciona.</p>
+  <div id="candRows"></div>
+  <div class="cand-actions">
+    <button type="button" id="addCand">+ Agregar candidato</button>
+    <button type="button" id="applyCand" class="primary">Aplicar al ritual</button>
+  </div>
+</div>
+
+<nav class="toc">
+<h2>Contenido</h2>
+<ol>
+<li><a href="#f1">Preliminares de la Iniciación</a></li>
+<li><a href="#f2">Alarma y entrada del candidato</a></li>
+<li><a href="#f3">Discurso simbólico inicial</a></li>
+<li><a href="#f4">Interrogatorio de conciencia</a></li>
+<li><a href="#f5">Obligaciones y Juramento sobre la copa</a></li>
+<li><a href="#f6">Los Tres Viajes</a></li>
+<li><a href="#f7">Prueba de la sangre y beneficencia</a></li>
+<li><a href="#f8">Juramento de Aprendiz</a></li>
+<li><a href="#f9">Petición y entrega de la Luz</a></li>
+<li><a href="#f10">Consagración como Aprendiz Masón</a></li>
+<li><a href="#f11">Signos, tocamiento, palabra sagrada y mandil</a></li>
+<li><a href="#f12">Proclamación y cierre del acto</a></li>
+</ol>
+</nav>
+
+<div id="ritual"></div>
+
+</div>
+
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Subir">↑</button>
+
+<script>
+/* ---------- Definición de puestos ---------- */
+const ROLES = [
+  {c:'venm', l:'Ven∴ Maest∴'},
+  {c:'vig1', l:'Prim∴ Vig∴'},
+  {c:'vig2', l:'Seg∴ Vig∴'},
+  {c:'exp', l:'Experto(s)'},
+  {c:'guard', l:'Guard∴ Temp∴'},
+  {c:'sec', l:'Secretario'},
+  {c:'tes', l:'Tesorero'},
+  {c:'orad', l:'Orador'},
+  {c:'cer', l:'Maest∴ de Cer∴'},
+  {c:'portest', l:'Porta Est∴'},
+  {c:'pastmaster', l:'Past∴ Maest∴'},
+  {c:'hosp', l:'Hospitalario'},
+  {c:'dip', l:'Diputado'},
+  {c:'profano', l:'Profano / Neófito'},
+  {c:'todos', l:'Todos los HH∴'},
+];
+const ROLEMAP = Object.fromEntries(ROLES.map(r=>[r.c,r.l]));
+
+/* ---------- Guión completo ---------- */
+// tipo: 'sub' (subtítulo), 'l' (línea hablada), 'a' (acción/movimiento)
+// r: arreglo de códigos de puesto que intervienen en esa línea
+const FASES = [
+{id:'f1', titulo:'1. Preliminares de la Iniciación', items:[
+  {t:'a', r:['exp'], x:'El Maestro Masón padrino del profano —el que firmó su expediente— pide la palabra al Segundo Vigilante y, concedida, dice:'},
+  {t:'l', r:['exp'], q:'Maest∴ Mas∴ (Hermano padrino)', x:'"El (los) profano(s) [[NOMBRES]] se encuentra(n) en el Sal∴ de Pas∴ Per∴ esperando ser admitido(s) entre nosotros."'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"Ven∴ Maest∴ el profano [[NOMBRES]] está esperando ser admitido entre nosotros."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → al Secretario', x:'"H∴ Sec∴ decidnos si está concluido el expediente del prof∴ [[NOMBRES]] para proceder a su iniciación."'},
+  {t:'l', r:['sec'], q:'Secretario', x:'"Está Concluido, Ven∴ Maest∴"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴ míos, los escrutinios por los que ha pasado el prof∴ [[NOMBRES]] le han sido favorables, el órden de los trabajos pide nos ocupemos del acto solemne de su iniciación. Si estais de acuerdo, demostradlo con el signo conocido."'},
+  {t:'a', r:['todos'], x:'Todos los Hermanos hacen a un tiempo el signo de aprobación de Aprendiz. Si algún Hermano se opone, lo manifiesta por el conducto normal; si no, el Venerable prosigue.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → a los Expertos', x:'"HH∴ EExp∴ servíos ir a preparar al prof∴ y avisad cuando esté listo."'},
+  {t:'a', r:['exp'], loc:'Fuera del Templo — Sala de Pasos Perdidos', x:'Los Expertos, con dominó negro, van a la Sala de Pasos Perdidos, donde el padrino condujo al candidato. Le retiran cualquier medalla (para el Tesorero) y el Primer Experto le formula:'},
+  {t:'l', r:['exp'], q:'Primer Experto → al profano', x:'"¿Declara Ud. Solemnemente, como caballero y bajo palabra de honor, que espontánea y libremente, sin violencia física o mental, ni por sugestión o engaño, se presenta como candidato a la Masonería?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde)'},
+  {t:'l', r:['exp'], q:'Primer Experto', x:'"¿Declara usted, de igual forma, que solicita la investidura masónica por la opinión favorable que de la Institución abriga, por el deseo y por el anhelo de ser útil a sus semejantes?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde)'},
+  {t:'a', r:['exp','profano'], loc:'De la Sala de Pasos Perdidos al Cuarto de Reflexiones (fuera del Templo)', x:'Si alguna respuesta es negativa, se suspende el acto. Si ambas son afirmativas, los Expertos le vendan los ojos y lo llevan al Cuarto de Reflexiones: le muestran el ataúd y le piden responder por escrito en el papel triangular a las preguntas ahí impresas, agregando su última voluntad. Avisa con tres golpes al terminar; se le vuelve a vendar.'},
+  {t:'a', r:['guard'], loc:'El Primer Experto regresa a la puerta del Templo, Occidente', x:'El Primer Experto regresa con los papeles triangulares en la punta de la espada y toca; el Guard∴ Temp∴ lo reconoce y avisa en voz baja al Primer Vigilante.'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Ven∴ Maest∴ el H∴ Prim∴ Exp∴ viene a dar cuenta de su comisión y aguarda a la puerta del Temp∴"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Que entre."'},
+  {t:'a', r:['guard','exp'], loc:'Entra al Templo y avanza al centro, hacia el Ara', x:'El Guard∴ Temp∴ abre; el Primer Experto entra, saluda y avanza al centro.'},
+  {t:'l', r:['exp'], q:'Primer Experto', x:'"Ven∴ Maest∴ el candidato ha contestado satisfactoriamente a las preguntas previas que le han sido dirigidas, y en este momento, vigilado por el Seg∴ Exp∴ reflexiona en la Cámara Negra."'},
+  {t:'a', r:['exp'], loc:'Se dirige al Oriente, ante el Venerable', x:'Pasa al Oriente y entrega al Venerable el testamento (papel triangular).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → al Tesorero', x:'"¿Está cubierto el tesoro H∴ Tes∴?"'},
+  {t:'l', r:['tes'], q:'Tesorero', x:'"Sí, Ven∴ Maest∴"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → al Experto', x:'"H∴ Exp∴ servíos de ir con el Maest∴ de Cer∴ para que nos traiga las alhajas del prof∴ y, en seguida, le preparéis y conduciréis a nuestra presencia."'},
+  {t:'a', r:['exp','cer'], loc:'En la puerta del Templo, Occidente', x:'El Maestro de Ceremonias recoge en la puerta las alhajas y el dinero del profano, los entrega al Experto y toca a la puerta; el Guard∴ Temp∴ lo reconoce.'},
+  {t:'l', r:['guard'], q:'Guard∴ Temp∴', x:'"H∴ Prim∴ Vig∴ es nuestro Maest∴ de Cer∴"'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Ven∴ Maest∴ nuestro Maest∴ de Cer∴ pide entrada."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Concedédsela, H∴"'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Dadle paso, H∴ Guard∴ Temp∴"'},
+  {t:'a', r:['cer','venm'], loc:'Entra y pasa al Oriente, junto al Trono del Venerable', x:'El Maestro de Ceremonias entra, saluda, pasa al Oriente, entrega los efectos sobre el Trono y toma asiento. El Venerable lee en voz alta el papel triangular.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Si algún H∴ tiene observaciones que hacer a las respuestas del Prof∴ puede pedir la palabra o manifestar si se reserva para otra oportunidad."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"El candidato va a entrar y como somos personas dignas de respeto, no debemos perder este carácter. Os suplico que no haya ruido, para que ignore el número de los que le observan y el lugar donde se encuentra."'},
+  {t:'a', r:['exp'], loc:'Sala de Pasos Perdidos, justo antes de tocar la puerta del Templo', x:'Mientras se dice esto, el Experto prepara físicamente al profano: brazo, tetilla izquierda y rodilla derecha descubiertos; le coloca al cuello el centro de una cuerda cuyos extremos cruzan el pecho, rodean el brazo izquierdo y se atan a la espalda.'},
+]},
+
+{id:'f2', titulo:'2. Alarma y entrada del candidato', items:[
+  {t:'l', r:['exp'], q:'Experto', loc:'Puerta del Templo, al Occidente', x:'Toca desordenadamente a la puerta.'},
+  {t:'a', r:['guard'], x:'El Guard∴ Temp∴ entreabre sin ruido, de modo que se oiga desde afuera, y dice:'},
+  {t:'l', r:['guard'], q:'Guard∴ Temp∴', x:'"H∴ Seg∴ Vig∴ ¡Alarma! A la puerta del Temp∴ tocan profanamente."'},
+  {t:'a', r:['vig2'], x:'Da un golpe de mallete.'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"H∴ Prim∴ Vig∴ ¡Alarma! A la puerta del Temp∴ tocan profanamente."'},
+  {t:'a', r:['vig1'], x:'Da otro golpe de mallete.'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Ven∴ Maest∴ ¡Alarma! Profanamente tocan las puertas del Temp∴"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Quién es el que se atreve a interrumpir nuestros augustos trabajos?"'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante → al Segundo Vigilante', x:'"Preguntad H∴ Seg∴ Vig∴ ¿Quién es el que se atreve a interrumpir nuestros augustos trabajos?"'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante → al Guard∴ Temp∴', x:'"H∴ Guard∴ Temp∴ ¿Quién es el que se atreve a interrumpir nuestros augustos trabajos?"'},
+  {t:'a', r:['guard'], loc:'Sigue en la puerta del Templo, Occidente', x:'El Guard∴ Temp∴ termina de abrir y dirige la punta de la espada al pecho del candidato (sin lastimarlo), diciendo en voz alta:'},
+  {t:'l', r:['guard'], q:'Guard∴ Temp∴', x:'"¿Quién es que se atreve a interrumpir nuestros augustos trabajos?"'},
+  {t:'a', r:['exp'], x:'El Experto aleja la espada del pecho del candidato y responde:'},
+  {t:'l', r:['exp'], q:'Primer Experto', x:'"Soy yo, que vengo a presentar a este (estos) Prof∴ (PProf∴) a nuestra respetable corporación."'},
+  {t:'l', r:['guard'], q:'Guard∴ Temp∴ → al Segundo Vigilante', x:'"H∴ Seg∴ Vig∴, es el Maest∴ Exp∴ que presenta a un(os) Prof∴ (PProf∴) a nuestra respetable corporación."'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante → al Primer Vigilante', x:'"H∴ Prim∴ Vig∴, es el Maest∴ Exp∴ que presenta a un(os) Prof∴ (PProf∴) a nuestra respetable corporación."'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante → al Venerable', x:'"Ven∴ Maest∴, es el H∴ Exp∴ con un (unos) Prof∴ (PProf∴)."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Amigos, empuñad vuestras espadas. Un(os) profano(s) están a la puerta del Temp∴. H∴ Exp∴ ¿Cuál es vuestra intención en hacerle(s) llegar hasta aquí? ¿Qué es lo que pretendéis?"'},
+  {t:'a', r:['guard','exp'], x:'El Guard∴ Temp∴ y los Expertos, únicos que portan espada, la desenvainan y empuñan sin moverse de su lugar.'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Que un (unos) hombre(s) de honor, aunque profano(s) sea(n) admitido(s) entre nosotros."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Con que derecho se ha atrevido a esperarlo?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Con el de ser libre y de buenas costumbres. Yo respondo por él (ellos)."'},
+  {t:'a', r:['exp'], loc:'Entra(n) al Templo — se coloca(n) entre columnas, Occidente', x:'Colocan al (los) candidato(s) entre columnas.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"En ese caso, preguntadle(s) su(s) nombre(s) y su(s) apellido(s)."'},
+  {t:'a', r:['exp','profano'], x:'El Experto pregunta al profano y repite en voz alta cada respuesta, en este orden: nombre y apellido; edad; patria; si cree en Dios; estado civil (soltero, casado, viudo); oficio; domicilio.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"De su libre y espontánea voluntad ¿quiere(n) ser admitido(s) masón(es)?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¡Que entre(n)!"'},
+  {t:'a', r:['exp'], loc:'Recorrido: puerta (Occidente) → vuelta completa a la Logia → Altar de los Juramentos, al centro', x:'Los Expertos conducen al (los) candidato(s) entre columnas, dándole(s) antes vuelta a toda la Logia, en silencio. Los sitúan ante el Altar de los Juramentos y, con una espada, tocan la tetilla izquierda del candidato, de modo que sienta la punta acerada, sin daño.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Qué veis?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Qué sentís?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Tomad asiento."'},
+  {t:'a', r:['exp'], loc:'Se sienta(n) ahí mismo, ante el Altar de los Juramentos', x:'El Experto hace sentar al (los) profano(s). Cuando todos ocupan sus puestos, el Venerable continúa de pie.'},
+]},
+
+{id:'f3', titulo:'3. Discurso simbólico inicial', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Decís que nada veis y que sentís la punta de un acero sobre el corazón, que el G∴ A∴ D∴ U∴ os libre de que penetre en él. Ese era el castigo que se aplicaba, y que aun debería imponerse a los que nos vendieron a los tiranos; y representa el torcedor eterno de la conciencia que os deberá destrozar el alma si faltáis a la augusta asociación en que deseáis afiliaros; más para nosotros es un símbolo como todo lo que os ha pasado y lo que tenéis que pasar."'},
+  {t:'l', r:['portest'], q:'Porta Estandarte', x:'"La Masonería es una sociedad discreta, y por eso queremos que solo entren hombres libres y de honor. Esa cuerda que lleváis en el cuello es emblemática de la esclavitud en que nos mantienen las preocupaciones que se nos inculcan en la alborada de nuestra existencia, para que vivamos a merced de los ambiciosos, que han sabido, con su talento y su malicia, enseñorearse de nuestros progenitores, y así corrompen, de la mejor buena fe nuestra conciencia. Todos en la niñez nos prestamos como cera blanda a la buena o mala educación que recibimos, y si después no aprendemos a usar libremente de nuestra razón, nos precipitamos para siempre en el error; pues nuestro espíritu, al igual que aquella materia que recibe la forma que se le antoja al artista, y la conserva, queda privado de lo único que distingue y sublima al hombre: el derecho de pensar y discurrir, de creer o no creer, fundado en el conocimiento de causa; de obrar, según dicta aquella razón, y no conforme a la astucia y sencillez de nuestros primeros directores. Sabed: que el que no piensa y no examina, que el que fía en las palabras de otros y se abstiene de investigar si lo que se le enseña o ha enseñado es cierto, no es un hombre, es una máquina."'},
+  {t:'l', r:['sec'], q:'Secretario', x:'"Dudad, amigo(s) mío(s), de lo que no comprendáis o no conozcáis por vos(otros) mismo(s). Queréis salir de ese estado, lo pedís a nuestra asociación y ofrecéis vuestro corazón y vuestro esfuerzo al que os instruya, eso es lo que significa la desnudez de vuestro brazo y seno. La desnudez de vuestra rodilla derecha, patentiza la humildad os previene que jamás la dobléis ante los hombres. El despojo de vuestro dinero y alhajas indica que nada valen para nosotros las riquezas y títulos que seducen al mundo en que habitamos; no queremos sino honor, virtud y ciencia. Estáis medio vestido(s), y os recibimos como a nuestro(s) igual(es), para que cuando halléis a un infeliz, lo miréis como a vuestro hermano. Y, en resumen, ese despojo, ese aislamiento, esa importancia que os entrega inerme(s) al primer enemigo, son el cuadro palpitante de la nulidad en que se halla el mortal que no conoce la luz de la verdad; el trasunto de la impericia que marcha entre dudas por el terreno escabroso de la vida y del que no sabe resistir ni dominar las pasiones. Entre nosotros se aprende esa virtud de vencerse a sí mismo, se enseña a andar con seguridad a través de las tentaciones y peligros que nos cercan, y a conocer, de un modo filosófico, práctico y racional, lo que el hombre debe a Dios, así propio y a sus semejantes."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Decidnos si esto es lo que buscáis o si os han engañado amigo(s) mío(s)?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Respóndenos con franqueza: ¿os presentáis de vuestra propia voluntad, sin sugestión interesada ni maliciosos pensamientos?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Reflexionad bien las consecuencias del paso que vais a dar, porque son terribles y espantosas para el débil a quien abruman con su peso, y solo el hombre puro, el hombre de fe y de valor, puede resistir y salir victorioso. Si carecéis de esas virtudes ¡Temblad!, porque vuestro sacrificio es inmenso, y las pruebas que sufriréis podrán agotar vuestra constancia y harán vacilar vuestra firmeza. Si entráis a nuestras filas, no solo tendréis que luchar como nosotros durante vuestra vida y a brazo partido contra nuestros enemigos naturales: las pasiones, sino también contra otros enemigos más ocultos; contra todos los hipócritas, los fementidos, los fanáticos, los ambiciosos, más o menos ignorantes o ilustrados; contra todos los que especulan con la barbarie y obscurantismo de las masas."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Os sentís con la energía suficiente para ser miembro(s) de nuestra Asociación y estáis dispuesto(s) a soportar los trabajos que pasareis, durante el resto de vuestra existencia en esa lucha de la luz contra las Tinieblas, del Honor contra la Perfidia y de la Verdad contra el Error?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+]},
+
+{id:'f4', titulo:'4. Interrogatorio de conciencia', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Pues siendo así amigo(s) mío(s) os advierto que antes de que la augusta Asociación, que os habla por mi conducto tenga a bien remitiros a las pruebas materiales, quiere apreciar vuestra inteligencia, y os invita a que respondáis francamente. ¿Qué ideas se os ocurrieron cuando fuisteis encerrado(s) en el Cuarto Obscuro y se os mandó hacer vuestro testamento?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"Todo entre nosotros tiene un significado simbólico que os daré a su tiempo, y otro moral. La última, refiriéndonos al testamento, es, que el que quiera contarse en nuestro número, debe antes morir para el vicio, los errores y las preocupaciones vulgares, y renacer a la virtud, al honor y a la sabiduría. Los que creen que lo hacemos para insultar las creencias religiosas, son todavía más perversos; solo los ignorantes se entregan a actos tan groseros. El Candor, la Ciencia y la Virtud son el homenaje que creemos más digno del G∴ A∴ D∴ U∴ y abrimos nuestros brazos al que los posee, sea cual fuera su religión, que para nosotros es patrimonio de la conciencia, y nadie está autorizado para escudriñarla. Los que se suponen que somos enemigos del gobierno o de las autoridades constituidas, son aún más perversos porque nos insultan y tienden a desprestigiarnos, pues los hombres de honor solo tachan lo dañoso."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Decidme, amigo(s) mío(s): ¿Creéis en Dios?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['pastmaster'], q:'Pasado Maestro', x:'"Esa creencia que hace honor a vuestro corazón no es patrimonio exclusivo del filósofo, lo es también hasta del ignorante, pues basta tener entendimiento para comprender que la materia no puede crear inteligencia; que aquella obedece y esta manda; y que, si la primera es eterna, la segunda debe de ser inmortal. El hombre ignorante busca al autor de lo que ve en toda la Naturaleza y confunde al Creador con lo creado, hasta que el silencio de esos cuerpos mudos, y la regularidad de su ordenamiento, le demuestran que lo pasivo es impotente, que lo regulado no es regular, y que lo que se destruye es efecto; la existencia del pensamiento es, amigo mío, la mejor prueba de la de Dios, aunque como él, sea impalpable."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Decidme ahora: ¿Qué entendéis por Virtud?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['sec'], q:'Secretario', x:'"Virtud es el esfuerzo que domina a las pasiones. Para que exista ha de haber lucha, y no debe confundirse con la honradez, la benevolencia, ni la caridad; la primera se halla a menudo en los apáticos, la segunda en los débiles y la tercera puede unirse con el vicio; y ningún apático, ningún débil, ninguno que delinca es virtuoso. El hábito de dominar nuestros instintos enaltece el alma; y una vez que se conoce el placer indefinible de vencerse a sí mismo, de privarse de un bien que se anhela para hacer feliz a un desgraciado, de defender al débil contra el poderoso y salvarle, no hay ideal que, satisfecho, proporcione tan puros y dilatados goces. Ser virtuoso es ser feliz."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Y ya que mencionamos el Vicio, decirme: ¿Qué entendéis por él?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['orad'], q:'Orador', x:'"Vicio es el hábito de contentar nuestros deseos; hábito que pervierte los instintos y trae la desesperación si no se satisfacen. El egoísmo o interés individual es el vicio que mayores males ha causado a la humanidad. La Masonería condena en adeptos y profanos toda acción opuesta al beneficio común de los hombres y pugna por que la organización de vida en los pueblos se funde en principios netamente Democráticos. Y así como el hombre virtuoso obedece siempre las leyes de la conciencia, de esa conciencia universal que es la verdad, el vicioso incesantemente las infringe. Para adquirir la virtud y huir del vicio, para instruirse unos a otros, hallar la verdad, comunicarla o enseñarla a los demás hombres, se fundó la Masonería, y para hacernos superiores a los intereses miserables que atormentan al vulgo profano, nos reunimos aquí para levantar este Templo a la Virtud y ahondar al Vicio pozos sin fondo."'},
+  {t:'l', r:['sec'], q:'Secretario', x:'"Se os han hecho tres preguntas, a las que habéis contestado por escrito y en ellas habéis comprendido todos los deberes del hombre. Quien los ignore o los quebrante no es digno de nosotros. Acerca de estos puntos esenciales vamos a haceros un nuevo y ligero interrogatorio, que no debe inquietarlos; nuestro objeto es solo averiguar vuestro criterio sobre la Moral, base, esencia y fin preferente de la Institución Masónica."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿QUÉ DEBERES TIENE EL HOMBRE PARA CON DIOS? Habéis respondido... ¿Tenéis algo más que agregar?"'},
+  {t:'a', r:['venm'], x:'Se dice el nombre del candidato, se lee la respuesta en el triangular, y se pregunta.'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['portest'], q:'Porta Estandarte', x:'"El hombre civilizado, el que contempla y estudia los espectáculos grandiosos de la naturaleza, no puede hacer menos que elevar su inteligencia al Ser de Todo Ser, a quien los masones llamamos GRAN ARQUITECTO DEL UNIVERSO (G∴ A∴ D∴ U∴), reconocerlo y cumplir las Leyes de la existencia que nos ha dado, de sus relaciones de amor con toda la Creación, tales son los deberes para con Dios, según Masonería los entiende."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿CUÁLES SON LOS DEBERES DEL HOMBRE CON SUS SEMEJANTES? Habéis respondido... ¿Tenéis algo más que agregar?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['hosp'], q:'Hospitalario', x:'"El hombre debe conocer, amar y respetar a sus semejantes, CONOCERLOS viendo en cada hombre un hermano, igual suyo en debilidades y pasiones y, por lo tanto, falible y necesitado de apoyo o de enseñanza. A amarlos ayudando al necesitado, llevando hasta el heroísmo, si posible fuere, el sacrifico en pro de la mujer, del niño y del anciano, del amigo y del hermano."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Y QUE SE DEBE EL HOMBRE A SI PROPIO? Habéis respondido... ¿Tenéis algo más que agregar?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['guard'], q:'Guard∴ Temp∴', x:'"Debemos conocernos, amarnos y respetarnos a nosotros mismos. Conocernos, como seres falibles e imperfectos, pero libres, responsables de nuestros actos y susceptibles de perfeccionamiento que corrija a nuestros defectos y realce nuestra dignidad. Si sois capaz de firmes resoluciones, si amáis, conocéis y respetáis con todo corazón a Dios, a vuestros semejantes y a vos mismo, regocijaos, ¡Oh Prof∴ (PProf∴)! que ya venís a dar, desde este momento, honra, apoyo y beneficio a la Masonería; y aunque desconfiéis de vuestro esfuerzo para la lucha en favor del bien de los demás, contando con otros esfuerzos, que se unirán al vuestro, nada tendréis que temer, y estad seguro de que un día deberéis a la Masonería, si la aceptáis y practicáis con buena fe, la calma, el valor y la entereza que hoy pudiera, en algún modo faltaros."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Como los deberes de que se han hablado son la base de la Fraternidad, desearía que me dijerais ¿qué entendéis por ella?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['dip'], q:'Diputado', x:'"Fraternidad, en el sentido estricto de la palabra, es la relación que existe entre los hijos de un mismo padre. En una acepción más amplia, es el símbolo del vínculo de amor que une a los hermanos. Quien dice fraternidad, dice cariño, amor; por eso fraternidad, es también el conjunto de sentimiento que hace que los hombres traten a sus semejantes como a su propio hermano, siendo todos, como son, hijos de una voluntad suprema y de un amor infinito. Ella es la base de la sociedad Masónica, y las columnas de su templo se levantan eternas e indestructibles, ante la carrera vertiginosa de los siglos, porque es con amor con lo que levantan los monumentos humanos que viven la vida de la eternidad. Haciendo de esa misión una plegaria que se eleva, como la nube del más purísimo incienso, hasta el trono inaccesible del GRAN ARQUITECTO DEL UNIVERSO."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Para terminar este interrogatorio, en el que se ha puesto en claro vuestra ilustración y cultura, deseamos saber qué opinión tenéis acerca del Fanatismo."'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['orad'], q:'Orador', x:'"El fanatismo es un culto insensato, un error sagrado; una exaltación religiosa que pervierte la razón y que arrastra a actos reprobables con el intento de agradar a Dios. El Fanatismo, una vez arraigado en un país, adquiere en él la autoridad de un principio, en nombre del cual sus inocentes partidarios han hecho perecer a millares de ellos. En la mayor parte de los fanatismos, solo es peligroso su abuso, pues sin ellos el hombre nunca lleva al cabo grandes empresas; pero es precioso evitar y combatir el ciego fanatismo religioso."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Qué opinión tenéis acerca de la Superstición?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['pastmaster'], q:'Pasado Maestro', x:'"La superstición es un culto falso, un culto mal comprendido lleno de vanos errores, contrario a la razón y a las sanas ideas que de Dios deben tenerse. La superstición es la religión de los ignorantes, de las almas timoratas y aun de los sabios que, por falta de examen, no se atreven a sacudir el yugo de las costumbres."'},
+]},
+
+{id:'f5', titulo:'5. Obligaciones y Juramento sobre la copa', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Amigo(s) mío(s), toda asociación tiene sus leyes y todo asociado sus deberes que cumplir, y como no sería justo imponer sus deberes sin conocerlos, es de la prudencia de esta respetable corporación, explicaremos cuales han de ser vuestros compromisos."'},
+  {t:'l', r:['pastmaster'], q:'Pasado Maestro', x:'"El primero será un silencio absoluto acerca de cuanto hayáis podido oír, entender, o descubrir entre nosotros, así como de los que veréis o entendiereis en lo sucesivo. Comprenderéis que la menor indiscreción puede traer la desgracia y hasta la muerte de nuestros hermanos. Queremos la ilustración universal, pues la Masonería es LA INICIACION A LA DIGNIDAD Y A LA GRANDEZA HUMANA. Este secreto inviolable, desde que se fundó, ha salvado al mundo de la esclavitud absoluta que lo amenazaba, y hubiera sucumbido sin ella, ante la liga espantosa del poder y del fraude, de tiranos y explotados."'},
+  {t:'l', r:['tes'], q:'Tesorero', x:'"El segundo de vuestros deberes y el que hace que aun cuando la Masonería no fuere la más noble, la más respetada de las asociaciones, será eternamente el más sagrado de los vínculos humanos, deber que se funda en uno de los principios constitutivos de nuestra corporación y es combatir las pasiones que deshonran al hombre haciéndolo desgraciado, y practicar la caridad socorriendo a los hermanos física y moralmente, previniendo en lo posible sus necesidades y evitando sus infortunios y no perdiendo ocasión de asistirlos con vuestras luces y consejos."'},
+  {t:'l', r:['hosp'], q:'Hospitalario', x:'"El tercero de vuestros deberes no lo conoceréis hasta que seáis afiliado(s), y es cumplir los Estatutos Generales de la Orden y las leyes particulares de esta Logia, sometiéndolos a los que legalmente se os pida en su nombre, pues jamás prescribimos nada contrario al honor y a la virtud."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Ya que conocéis los principales deberes de un masón ¿os creéis con bastante fuerza y con la firme e inalterable resolución para practicarlos?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Antes de pasar adelante, exigiremos vuestro juramento de honor; pero este juramento debe hacerse sobre una copa sagrada; si fuereis sincero(s), podréis beber con toda confianza; pero si el disimulo o la falsedad os acompañan vuestra promesa, no juréis, o quedareis doblemente deshonrado(s). ¿Consentís en jurar?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → a los Expertos', x:'"HH∴ EExp∴, conducidlo(s) al trono."'},
+  {t:'a', r:['exp'], loc:'De entre columnas (Occidente) al Trono del Venerable, en el Oriente', x:'Le(s) llevan.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Repetid conmigo:"'},
+  {t:'a', r:['profano'], x:'El profano repite lo que el Venerable va diciendo, con pausas.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Yo [[YO]] Prometo bajo mi palabra de honor cumplir las obligaciones de un buen masón, y declaro que no es la curiosidad la que me conduce aquí, sino el amor al progreso; y si mintiere, consiento en que, así como la dulzura de esta bebida…"'},
+  {t:'a', r:['exp'], x:'Los Expertos hacen beber un licor dulce al candidato (muy poco).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…se transforme en amargura…"'},
+  {t:'a', r:['exp'], x:'Los Expertos hacen beber un licor amargo al candidato (en mayor cantidad).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…el agua que bebiere se convierta en veneno…"'},
+  {t:'a', r:['exp'], x:'Los Expertos hacen beber agua al candidato.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…y el desprecio de los hombres caiga sobre mi cabeza."'},
+  {t:'l', r:['todos'], q:'Todos', x:'"¡ASI SEA!"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Sentadlo(s), HH∴ EExp∴"'},
+  {t:'a', r:['exp'], loc:'Lo(s) regresan del Trono (Oriente) a su asiento ante el Altar de los Juramentos', x:'Lo(s) sientan.'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"Amigo(s) mío(s), os dije antes, que todo cuanto os había de pasar, encerraba un emblema. Acabáis de beber dos líquidos al prestar el juramento; el primero dulce, el segundo amargo. Fuera del sentido propio que ya conocéis y del figurado que sin duda comprendisteis, y es representar con aquellos bienes y con este los malos, hay otro eminentemente moral que debe fijar vuestra atención. Se os dejó probar apenas del primero porque el hombre sabio, el hombre justo, debe gozar con moderación de los placeres y no ostentar vanidosamente los bienes que disfruta, porque resulta a la desgracia; y se os obligó a beber del segundo en mayor cantidad, porque debemos resignarnos a sufrir cuando nos llegue nuestro turno."'},
+  {t:'l', r:['dip'], q:'Diputado', x:'"No seríamos dignos de participar de los bienes que la asociación y la naturaleza humana proporciona, si no nos hallamos listos a compartir los males que sufren nuestros hermanos. No hay hombre que no pruebe de ese cáliz de amargura, e infeliz del que desespere cuando tenga que agotarlo. ¡No merece llamarse hombre! Así, si desgraciadamente sois víctima, consultad vuestra conciencia; si os halláis culpable, sed humilde sin envileceros y corregíos; si por el contrario, no reprocha, levantad vuestra frente, porque el G∴ A∴ D∴ U∴ os ha dado la inteligencia para que la reflexión os haga sacar fuerza de flaqueza y no caigáis como cobarde, sino que resistáis como los héroes. Ahora vamos a proceder a otro género de pruebas."'},
+  {t:'l', r:['orad'], q:'Orador', x:'"Desde los tiempos primeros de la Masonería se comprendió la necesidad de la reserva, del valor y la constancia de los adeptos y, antes de iluminarlos con la luz de la verdad, en la India, la Caldea, el Egipto y la Grecia los sometían a pruebas físicas. En ninguna parte se revelaban los misterios a los que no daban garantías o no eran bien conocidos. En la edad media y después, durante el reinado del Derecho Divino, una palabra, un gesto, la menor indiscreción, fueron un signo de muerte: los astutos y los déspotas se habían ligado contra el hombre. ¿Quién le defendió? La Masonería, que era la única Institución generosa e inteligente; por eso se le excomulgó y fue perseguida, por que enseñaba la verdad y como ésta, tarde o temprano ha de salir victoriosa, la Inquisición que dominaba la conciencia universal con el oscurantismo, acabó para no renacer y los déspotas van desapareciendo uno tras otro de la faz de la tierra."'},
+  {t:'l', r:['portest'], q:'Porta Estandarte', x:'"En aquella época tempestuosa, en que se trataba de la vida del cuerpo entero masónico, no se iniciaba a ninguno sin someterle a las más duras pruebas. Nosotros, hijos suyos, no podemos suprimirlas; y bien que vuestro juramento de honor nos garantiza vuestra buena voluntad, así como hemos juzgado ya de vuestra inteligencia por el interrogatorio precedente, necesitamos conocer vuestra intrepidez y arrojo. ¿Estáis dispuesto(s) a sufrir esas pruebas?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¡Pensadlo bien! Mirad que es la prueba de vuestra firmeza, de aquella firmeza que debéis tener como vuestros padres, si os halláis en las garras de una inquisición política o religiosa, o en lo profundo de sus cárceles a los que defienden la libertad o enseñan sus principios. Así, antes de que procedamos, llevadlo(s) HH∴ EExp∴ al Sur y sentadlo(s) en el Banco de Reflexiones."'},
+  {t:'a', r:['exp'], loc:'Se desplazan de su asiento ante el Altar de los Juramentos, al Sur — Banco de Reflexiones, junto al Seg∴ Vig∴', x:'Conducen al (a los) candidato(s) cerca del Segundo Vigilante y se le(s) sienta en bancos rústicos. Se hace absoluto silencio.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Dejadle(s) abandonado(s) a su propia conciencia. ¡Que la obscuridad en que se halla(n) y el terror de una calma silenciosa tan solo le(s) acompañe(n)!"'},
+  {t:'a', r:['venm'], x:'Da un golpe de mallete.'},
+  {t:'a', r:['exp'], loc:'Se levanta(n) del Banco de Reflexiones y permanece(n) al Sur: el guión indica que el primer viaje va "de Sur a Norte", así que de ahí parte', x:'Lo(s) levanta(n).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Habéis reflexionado bien amigo(s) mío(s)? por tercera y última vez os pregunto: ¿persistís en ser Masón(es)?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+]},
+
+{id:'f6', titulo:'6. Los Tres Viajes', items:[
+  {t:'l', r:['dip'], q:'Diputado', x:'"Tenéis que dar tres viajes, que espero se grabarán eternamente en vuestra memoria como el que hicisteis cuando se os puso delante de la muerte. Allí vencisteis el terror instintivo que infunde aquella forma de vida, pues la muerte no es otra cosa, que la trasformación de la vida y tenéis que arrastrar de igual manera los otros tres elementos que admitían nuestros antepasados, para que libre vuestra razón de su pernicioso influjo, pueda alcanzar la luz. Así como dominasteis el primero, espero que lo hagáis con los segundos. Ahora las pruebas van a comenzar, pero no se os obligará a someteos a todas ellas, podréis negaros dando la razón que creáis justa o conveniente. ¿Estáis dispuesto(s)?"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro → al Experto', x:'"HH∴ EExp∴, haced que el (o los) Prof∴ (PProf∴) de(n) el primer viaje."'},
+  {t:'sub', x:'Primer viaje'},
+  {t:'a', r:['exp'], loc:'Recorrido 1er viaje: del Sur al Norte, dando vuelta a la Logia, hasta el trono del Seg∴ Vig∴ (Occidente)', x:'Los Expertos conducen al (a los) profano(s) de Sur a Norte imitando el ruido de la tempestad y el silbido del viento, simulando el paso por lugares estrechos, con voces de "No pases", etc. El ruido dura la mitad del viaje; le sigue un silencio absoluto. Lo(s) llevan al trono del Segundo Vigilante.'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'(Tocándole suavemente el pecho con el mallete) "¿Quién va?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Un profano que desea iniciarse en nuestros misterios."'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"¿Cómo se atreve a pretenderlo?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Porque es libre y de buenas costumbres."'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"¿Quién me responde de él?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Yo, que soy su conductor."'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"Si es así, que pase."'},
+  {t:'a', r:['exp'], loc:'Regresan a colocarse entre columnas, Occidente', x:'Colocan al (a los) candidato(s) entre columnas.'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Ven∴ Maest∴, el primer viaje está dado."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Prof∴ (PProf∴), ¿Qué pensáis sobre el significado de este primer viaje?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['orad'], q:'Orador', x:'"En este primer viaje habéis encontrado a vuestro paso obstáculos y tropiezos y habéis escuchado ruidos formidables y al concluido, habéis notado que, tras el ruido tormentoso, vino un silencio y calma perfectos y que un hombre os ha detenido sin dejaros pasar adelante, hasta que alguien respondió de vuestras intenciones. Pues bien, ese viaje, en que pudisteis tropezar y caer si una mano experta no os guiase, simboliza la primera edad de la vida, impotente contra el error y la astucia de los malvados, contra ese mundo erizado de escollos en que se estrellaría nuestra ignorancia sin maestros. Este viaje representa que después de la edad en que nos han atormentado el error y la duda, aparece el tiempo en que se goza de la tranquilidad, de la razón y de la paz del alma que satisfacen la conciencia; ella os dará la energía suficiente para que si por desgracia, nuestros enemigos os persiguen y os sepultan en infectos calabozos, lejos del socorro de los hombres, no cedáis indignamente como los débiles y los pusilánimes. ¿Estáis dispuesto(s) a dar otro viaje, amigo(s) mío(s)?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'sub', x:'Segundo viaje — Mar de Bronce'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴ EExp∴, guiadlo(s) en el segundo viaje, y sumergirle(s) en el Mar de Bronce."'},
+  {t:'a', r:['exp'], loc:'Recorrido 2º viaje: hasta el trono del Prim∴ Vig∴ (Occidente)', x:'Se escucha el choque de dos espadas. El Experto sumerge la mano derecha del profano en el agua y lo(s) lleva al trono del Primer Vigilante.'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"¿Quién va?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Un profano que desea iniciarse en nuestros misterios."'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"¿Cómo se atreve a pretenderlo?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Porque es libre y de buenas costumbres."'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"¿Quién me responde de él?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Yo, que soy su conductor."'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Si es así, que pase."'},
+  {t:'a', r:['exp'], loc:'Regresan a colocarse entre columnas, Occidente', x:'Colocan al (a los) candidato(s) entre columnas.'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"Ven∴ Maest∴, el segundo viaje ha terminado."'},
+  {t:'l', r:['sec'], q:'Secretario', x:'"Este segundo viaje, en que habéis escuchado el choque de espadas y recibido un baño llamado de agua lustral, representa la segunda edad de la vida. El choque de los aceros señala vuestra tendencia a vengar por sí mismo los agravios, con insulto de la moral y de la razón, pues, nos hacemos a la vez jueces y verdugos; la inmersión en el Mar de Bronce nos hace ver que nuestras pasiones son más como las olas embravecidas, a merced de las cuales perecemos, si no logramos dominarlas y convertirlas, de elementos de destrucción, en fecundos factores del bien y del progreso. Y vos, al salir triunfante de esta segunda prueba, nos habéis demostrado la intrepidez y fuerza de voluntad de que os hemos exigido y que son necesarias para defender los derechos de la humanidad. ¿Estáis dispuesto(s) a dar el tercer viaje, amigo(s) mío(s)?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'sub', x:'Tercer viaje — El Fuego'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴ EExp∴, guiadle en su tercero y último viaje, pasadle por el último elemento: EL FUEGO."'},
+  {t:'a', r:['exp'], loc:'Recorrido 3er viaje: vuelta completa a la Logia hasta la entrada de Oriente', x:'Manteniendo absoluto silencio, durante el viaje los Hermanos envuelven en llamas al (a los) profano(s) mientras le(s) guían.'},
+  {t:'a', r:['venm','exp'], loc:'Entrada de Oriente', x:'El Venerable baja a la entrada de Oriente; el Experto pone al (a los) candidato(s) a su izquierda.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Quién va?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Un profano que desea iniciarse en nuestros misterios."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Cómo se atreve a pretenderlo?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Porque es libre y de buenas costumbres."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Quién me responde de él?"'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Yo, que soy su conductor."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Si es así, que pase."'},
+  {t:'a', r:['exp'], loc:'De la entrada de Oriente de regreso a entre columnas, Occidente', x:'Coloca(n) entre columnas al (a los) candidato(s).'},
+  {t:'a', r:['venm'], loc:'Regresa a su Trono, en el Oriente', x:'El Venerable regresa a su lugar.'},
+  {t:'l', r:['exp'], q:'Experto', x:'"Ven∴ Maest∴, el profano ha terminado felizmente el tercero y último viaje."'},
+  {t:'l', r:['tes'], q:'Tesorero', x:'"En este último viaje amigo(s) mío(s) un solo hombre os detuvo, quien representa la razón, que dirige al que alcanza la edad madura. En este viaje habéis salido victorioso del cuarto elemento, el fuego, y en él os habéis purificado, porque es la fuente de la vida material, que Zoroastro, uno de nuestros maestros creyó como única sustancia, digna de ofrecer en homenaje al OMNIPOTENTE."'},
+  {t:'l', r:['dip'], q:'Diputado', x:'"Habéis dado tres viajes y en los dos últimos, el agua lustral en que os bañaste llevó en sus corrientes las antiguas escorias de vuestra primera edad y el fuego consumió hasta los restos de los pasados vicios; para que se pierda la memoria de aquella corrupción. Pero habéis cedido, como todos, al impulso de las pasiones que provocan aquellos cuatro elementos, tierra, aire, agua y fuego, y tenéis que sufrir la prueba de la expiación para que desaparezca cuánto hay de profano en vos; pues solo elevándolos a la inteligencia pura, lograreis comprender nuestras verdades. Esa prueba es la de la sangre que completa la de agua y el fuego. Pensad, además, que nuestra orden sublime podrá necesitar que la derraméis en su defensa, y es preciso sellar con él vuestros votos. ¿Consentís en ello?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+]},
+
+{id:'f7', titulo:'7. Prueba de la sangre y beneficencia', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴ EExp∴, proporcionad la sangría conforme a las fuerzas del aspirante."'},
+  {t:'a', r:['exp'], x:'Preparan el brazo del (de los) aspirante(s) para sacarle(s) sangre.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¡Esperad!"'},
+  {t:'a', r:['venm'], x:'Da un golpe de mallete.'},
+  {t:'l', r:['hosp'], q:'Hospitalario', x:'"Prof∴ (PProf∴), estamos satisfechos de vuestra decisión, pero debo advertiros que, hemos suprimido las pruebas materiales, estamos en la obligación de explicar su significado, tanto por la doctrina filosófica que contiene, cuando por que, siendo de uso riguroso, en razón de que la Masonería, es una Institución Universal, tiene que conservar la esencia de sus doctrinas y explicar sus símbolos de una manera siempre igual."'},
+  {t:'l', r:['pastmaster'], q:'Pasado Maestro', x:'"Amigo(s) mío(s), ha llegado el momento de poner en práctica el segundo de los deberes de nuestra institución. Tenemos a las puertas de nuestro Templo una familia en desgracia que reclama nuestro auxilio. Voy a mandaros un hermano a quien diréis al oído lo que ofrezcáis para el socorro de esta desgraciada familia; al oído porque debéis saber que los actos de nuestra beneficencia no consisten en la ostentación que ensoberbece al dador y humilla al que recibe; los del masón han de quedar sepultados en el secreto."'},
+  {t:'a', r:['tes'], loc:'El Tesorero va de su lugar hacia el candidato (entre columnas) y luego al Trono del Venerable, Oriente', x:'El Tesorero se levanta, va con el (los) candidato(s), pide al oído la cantidad con que quiere contribuir, y va al Trono del Venerable a informarle.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"No esperaba menos de vos (otros) y esta junta os lo agradece como si fuera una realidad; pero es una prueba moral, y confío en que si llega aquel caso no olvidareis vuestro compromiso. HH∴ EExp∴ Conducidle(s) al Altar de los Juramentos. En Pie y al Orden HH∴ El (o los) aspirante(s) va(n) a prestar el juramento. Servíos acompañarme."'},
+  {t:'a', r:['exp'], loc:'Ubicación: Altar de los Juramentos / Ara, al centro del Templo', x:'Se le(s) lleva al Altar, poniéndole la mano derecha sobre el Ara.'},
+]},
+
+{id:'f8', titulo:'8. Juramento de Aprendiz', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Repetid conmigo:"'},
+  {t:'a', r:['profano'], x:'El profano repite lo que el Venerable va diciendo, con pausas.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro (dicta el Juramento de Aprendiz)', x:'"Yo [[YO]]. de mi entera y libre voluntad, en presencia del G∴ A∴ D∴ U∴ y de esta Resp∴ Log∴ Hermes No. 49 juro solemnemente y prometo de buena fe, no revelar jamás ninguno de los secretos, ninguno de los misterios que me han sido hoy, o me fueren después comunicados más que a un bueno y legítimo Masón. Juro no escribir, grabar, trazar, imprimir ni formar ningún carácter ni signo por el que pueda conocerse la palabra sagrada, y los medios de comunicarse entre los masones. Antes prefiero tener la garganta cortada…"'},
+  {t:'a', r:['todos'], x:'Los Hermanos hacen la mímica de cortar la garganta del (de los) profano(s).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…la lengua arrancada de raíz…"'},
+  {t:'a', r:['todos'], x:'Los Hermanos hacen la mímica de arrancar la lengua del (de los) profano(s).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…y mi cuerpo arrojado al mar,"'},
+  {t:'a', r:['todos'], x:'Los Hermanos empujan al (a los) profano(s) hacia atrás.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"…atado por un cable a la ribera, para que injuriado y destruido por el flujo y reflujo, se sumerja como mi nombre, en un eterno olvido. También prometo colaborar en bien de la Gran Logia de Nuevo León y de la Orden Masónica en la medida de mis posibilidades. Prometo, además, socorrer a mis hermanos hasta donde alcancen mis fuerzas, no atentar a su honor en ninguna forma ni manera, respetar sus enlaces y empeños, y ser fiel a los míos."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¿Ratificáis el juramento?"'},
+  {t:'l', r:['profano'], q:'[[QPROFANO]]', x:'(Responde/n)'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Si así lo hicieres esta Log∴ Hermes No. 49 y la Masonería Universal os lo premie, y si no, ella y la humanidad os lo demanden."'},
+  {t:'l', r:['todos'], q:'Todos', x:'"¡ASI SEA!"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴ EExp∴, llevad al (los) neófito(s) fuera del Temp∴, vestirlo y volvedlo a traer. Sentaos HH∴"'},
+  {t:'a', r:['exp'], loc:'Salen del Templo hacia la Sala de Pasos Perdidos, a vestirse', x:'Llevan al (a los) candidato(s) a pasos perdidos a que se vistan y les regresan sus pertenencias.'},
+  {t:'a', r:['venm','guard','exp'], loc:'Se reintroduce por la puerta, bajo la bóveda de acero, y avanza(n) hasta quedar entre columnas, a obscuras', x:'El Venerable ordena al Guard∴ Temp∴ y a los Expertos —únicos con espada— formar con ellas la bóveda de acero a la entrada. Se reintroduce al (los) neófito(s); la Logia se halla a obscuras.'},
+]},
+
+{id:'f9', titulo:'9. Petición y entrega de la Luz', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"En pie HH∴. H∴ Prim∴ Vig∴, vos que sois una de las columnas de nuestro Templo que habéis visto a este(estos) candidato(s) bajar al seno de la muerte, en las entrañas de la tierra, y para alcanzar una nueva vida lanzar al aire sus preocupaciones, purificarse de las escorias del vicio con el agua lustral, acrisolar su perfección con el fuego y ofrecer su sangre en el holocausto a la virtud, ¿qué pedís para él (ellos)?"'},
+  {t:'l', r:['vig1'], q:'Primer Vigilante', x:'"La luz"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Vos, H∴ Seg∴ Vig∴, que sois la otra columna de nuestro templo, ¿qué pedís para él (ellos)?"'},
+  {t:'l', r:['vig2'], q:'Segundo Vigilante', x:'"La Luz"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Y vos, H∴ Ora∴, que representáis al pueblo Masónico e ilustráis nuestra justicia, ¿qué pedís para él (o ellos)?"'},
+  {t:'l', r:['orad'], q:'Orador', x:'"La Gran Luz"'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"¡Que la luz sea!"'},
+  {t:'a', r:['venm'], x:'Da un golpe de mallete.'},
+  {t:'a', r:['exp'], loc:'En la entrada del Templo, bajo la bóveda de acero', x:'Le(s) quitan la(s) venda(s) al (a los) neófito(s).'},
+  {t:'a', r:['todos'], loc:'En la entrada del Templo, bajo la bóveda de acero', x:'Se enciende la luz en todo el Templo. Los Expertos colocan las espadas en dirección al (a los) neófito(s).'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"HH∴, las espadas que os rodean no van ya dirigidas contra vos, están listas para defenderos, lo mismo que otras mil y mil que hallareis esparcidas por el mundo, prontas a acudir en vuestra ayuda si hay quién ataque vuestra honra o vuestra vida. H∴ Maest∴ de Cer∴, conducid al (a los) neófito(s) al ALTAR DE LOS JURAMENTOS, acompañado de los hermanos EExp∴ HH∴, acompañadme."'},
+  {t:'a', r:['exp','cer','todos'], loc:'Se regresa al centro del Templo — Altar de los Juramentos / Ara', x:'Los Expertos conducen al (a los) neófito(s) al Ara. Todos los Hermanos se dirigen al Ara.'},
+]},
+
+{id:'f10', titulo:'10. Consagración como Aprendiz Masón', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro → al(los) neófito(s)', x:'"Repetid conmigo: Yo…………….. de mi entera y libre voluntad, renuevo el juramento que hice y me sujeto a las penas que me impuse."'},
+  {t:'a', r:['profano'], x:'El (los) neófito(s) repite(n) la fórmula.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro (fórmula de consagración)', x:'"En nombre del GRAN ARQUITECTO DEL UNIVERSO, en el de la Confraternidad Masónica Universal, bajo los auspicios de la Muy Respetable Gran Logia del Estado de Nuevo León y en virtud de los poderes de que estoy investido, por la libre voluntad de mis queridos hermanos, os declaro y constituyo APRENDIZ MASON y os consagro en este PRIMER GRADO de la Masonería por las frases que concretan lo que vos encontrareis en nuestros hermanos: AMOR FRATERNAL, SOCORRO Y VERDAD."'},
+  {t:'l', r:['todos'], q:'Todos', x:'"¡Sí, Amor Fraternal, Socorro y Verdad!"'},
+]},
+
+{id:'f11', titulo:'11. Signos, tocamiento, palabra sagrada y mandil', items:[
+  {t:'l', r:['venm'], q:'Venerable Maestro → al Maestro de Ceremonias', x:'"H∴ Maest∴ de Cer∴, Llevad al (los) neófito(s) fuera del templo, enseñadle(s) la llamada y la marcha y que con ella se presente(n) entre columnas."'},
+  {t:'a', r:['cer'], loc:'Salen del Templo (puerta, Occidente) para la instrucción', x:'Sale del Templo con el neófito y le instruye sobre la llamada y la marcha.'},
+  {t:'a', r:['profano'], loc:'Vuelve a entrar al Templo con la marcha, hasta colocarse entre columnas', x:'El neófito hace la llamada y entra con la marcha.'},
+  {t:'l', r:['cer'], q:'Maestro de Ceremonias', x:'"Ven∴ Maest∴, el candidato conoce la llamada y la marcha."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"La Masonería admite a los hombres de distintos países y de lenguas diferentes, y por lo mismo tiene su idioma particular que enlaza a todos los masones del Universo, que consiste en signos, tocamientos y palabras que en seguida se os van a comunicar. H∴ Maest∴ de Cer∴, conducid al (a los) neófito(s) al Trono del Seg∴ Vig∴ para que le dé(n) los signos y baterías; después al Trono del Prim∴ Vig∴ para que aprenda(n) el contacto, y finalmente a Or∴ para enseñarle(s) la Pal∴ Sag∴"'},
+  {t:'a', r:['cer'], loc:'De entre columnas (Occidente) al Trono del Seg∴ Vig∴, Sur', x:'Conduce al (a los) neófito(s) al Trono del Segundo Vigilante.'},
+  {t:'a', r:['vig2'], x:'Le(s) da(n) los signos y baterías de grado.'},
+  {t:'a', r:['cer'], loc:'Del trono del Seg∴ Vig∴ (Sur) al trono del Prim∴ Vig∴, Occidente', x:'Conduce al (a los) neófito(s) al Trono del Primer Vigilante.'},
+  {t:'a', r:['vig1'], x:'Le(s) enseña el contacto.'},
+  {t:'a', r:['cer'], loc:'Del trono del Prim∴ Vig∴ hacia el Oriente, ante el Venerable', x:'Conduce al (a los) neófito(s) a Oriente.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"De pie, HH∴"'},
+  {t:'a', r:['venm'], loc:'El Venerable baja de su Trono, Oriente, hacia el (los) neófito(s)', x:'Baja del Trono, cambia el saludo y tocamientos con el (los) neófito(s) y dice:'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Los signos y contactos son los medios de reconocimiento entre los masones; pero hay otro de más difícil percepción para los extraños y es la Pal∴ Sag∴. Ésta se da por letras, al oído, nunca en alta voz, de esta manera."'},
+  {t:'a', r:['venm'], x:'Instruye al neófito al oído; una vez enseñada la palabra, toma un mandil y los instrumentos y se los entrega, diciendo:'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Recibid este mandil, distintivo del masón, más honroso que todas las condecoraciones humanas, porque simboliza el trabajo, única fuente de salud, de saber y de virtud. Riqueza que es a la vez, un recuerdo tradicional de los modestos obreros fundadores de la Masonería. Él os da derecho a sentaros entre nosotros y sin él no debéis presentaros en Log∴; su blancura, emblema de la sinceridad y de la inocencia, os da a entender lo que debe reinar en vuestro corazón. Habéis subido ya las tres primeras gradas del Templo de la Sabiduría, cuyos nombres son: FUERZA, BELLEZA Y CANDOR, para indicaros que deben ser hoy en adelante vuestros dotes, es decir: conoceros y educarnos sin descuidar la salud y fuerza de vuestro cuerpo. Los instrumentos que maneja el Apr∴ son el martillo, el cincel y la regla; el martillo simboliza la fuerza subyugada por la inteligencia, dad con el martillo golpes morales a vuestros vicios y no os separéis nunca de la línea del deber que la regla legal os señala. Ahora QQ∴ HH∴ Tomad vuestras joyas y dinero, que en mi poder están depositados, y mañana, en recuerdo de este día, hacer algunas limosnas, que lleven el consuelo al triste y apagado hogar de la indigencia. H∴ Maest∴ de Cer∴, servíos proclamar en Or∴, Occ∴ y Med∴ Día al (los) H∴ (HH∴) Apr∴ (AApr∴) M∴ (MM∴), y miembro(s) activo de esta Resp∴ Log∴ entre columnas."'},
+]},
+
+{id:'f12', titulo:'12. Proclamación y cierre del acto', items:[
+  {t:'a', r:['cer'], loc:'Ubicación: entre columnas, en el Occidente del Templo', x:'Conduce al (a los) H∴ (HH∴) Aprendiz(ces) entre columnas y, dando tres golpes con la vara, proclama:'},
+  {t:'l', r:['cer'], q:'Maestro de Ceremonias', x:'"¡Oíd, oíd, oíd! Proclamo, en Or∴, Occ∴ y Med∴ Día, como H∴ (HH∴) Apr∴ (AApr∴) M∴ (MM∴) y miembro(s) activo de esta Resp∴ Log∴ Simb∴ Hermes 49, a [[NOMBRES]]. ¿Lo(s) proclamáis, reconocéis y admitís?"'},
+  {t:'l', r:['todos'], q:'Todos', x:'"¡Lo(s) proclamamos, lo(s) reconocemos, y admitimos!"'},
+  {t:'l', r:['cer'], q:'Maestro de Ceremonias', x:'"¡Yo también lo(s) proclamo, lo(s) reconozco, y lo(s) admito! Ven∴ Maest∴ están proclamado(s), reconocido(s) y aceptado(s)."'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Traedlo(s) a Or∴, mi H∴"'},
+  {t:'a', r:['cer'], loc:'De entre columnas (Occidente) al Oriente', x:'Lo ejecuta.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Sentaos H∴ (HH∴) mío(s) en Or∴, sitio de honor, hoy que es día de gracia para vos(otros), y por eso os ofrezco este lugar. Desde mañana os corresponde la Col∴ del Norte, o sea, de la fila derecha al pie de Or∴. Acabáis de entrar en el número de los masones y nos ayudareis a levantar el inmenso edificio de la Ciencia, la Virtud y la Fraternidad. Sus piedras animadas son los hombres que las forman y la mezcla que las une es el progreso. El albañil o masón vulgar hace obras destructibles por ser materiales, y nos distinguimos en que las nuestras, hijas de la razón son inmortales. Creemos que serás un buen operario y la Resp∴ Log∴ HERMES NO. 49 que os recibe en su seno, aplaude vuestra iniciación con una Bat∴ de Gr∴. Al pie y al orden. Vamos a felicitar a nuestro(s) nuevo(s) H (HH∴) con una batería de Gr∴ A mi HH∴, con Sig∴ y Bat∴ de Gr∴"'},
+  {t:'a', r:['todos'], x:'Todos lo ejecutan.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"Tomad plaza, HH∴"'},
+  {t:'a', r:['todos'], x:'Todos lo ejecutan.'},
+  {t:'l', r:['venm'], q:'Venerable Maestro', x:'"H∴ Or∴, servíos ocupar la Trib∴ de la Elocuencia en honor del (de los) H∴ (HH∴) que acabamos de recibir entre nosotros."'},
+  {t:'a', r:['orad'], loc:'Se dirige de su lugar a la Tribuna de la Elocuencia', x:'El Orador pasa a la tribuna y dirige unas palabras al (a los) nuevo(s) Hermano(s). Con esto concluye el acto ritual de Iniciación.'},
+]},
+];
+
+/* ---------- Render ---------- */
+const chipsEl = document.getElementById('chips');
+const selected = new Set();
+
+ROLES.forEach(r=>{
+  const chip = document.createElement('div');
+  chip.className = 'chip';
+  chip.style.setProperty('--c', `var(--${r.c})`);
+  chip.textContent = r.l;
+  chip.dataset.role = r.c;
+  chip.addEventListener('click', ()=>{
+    if(selected.has(r.c)){ selected.delete(r.c); chip.classList.remove('on'); }
+    else { selected.add(r.c); chip.classList.add('on'); }
+    saveSel();
+    applyHighlight();
+  });
+  chipsEl.appendChild(chip);
+});
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  selected.clear();
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  saveSel();
+  applyHighlight();
+});
+
+function saveSel(){
+  try{ localStorage.setItem('hermes_roles', JSON.stringify([...selected])); }catch(e){}
+}
+function loadSel(){
+  try{
+    const s = JSON.parse(localStorage.getItem('hermes_roles')||'[]');
+    s.forEach(c=>{
+      selected.add(c);
+      const chip = document.querySelector('.chip[data-role="'+c+'"]');
+      if(chip) chip.classList.add('on');
+    });
+  }catch(e){}
+}
+
+/* ---------- Candidatos: alta, singular/plural y sustitución de nombres ---------- */
+const candRowsEl = document.getElementById('candRows');
+let candidatos = [];
+
+function loadCand(){
+  try{ candidatos = JSON.parse(localStorage.getItem('hermes_candidatos')||'[]'); }catch(e){ candidatos = []; }
+  if(candidatos.length===0) candidatos = [''];
+}
+function saveCand(){
+  try{ localStorage.setItem('hermes_candidatos', JSON.stringify(candidatos)); }catch(e){}
+}
+function renderCandRows(){
+  candRowsEl.innerHTML = '';
+  candidatos.forEach((nombre, i)=>{
+    const row = document.createElement('div');
+    row.className = 'cand-row';
+    row.innerHTML = `<input type="text" placeholder="Nombre del candidato ${i+1}" value="${nombre.replace(/"/g,'&quot;')}">`;
+    const inp = row.querySelector('input');
+    inp.addEventListener('input', ()=>{ candidatos[i] = inp.value; });
+    if(candidatos.length>1){
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.textContent = '✕';
+      rm.title = 'Quitar';
+      rm.addEventListener('click', ()=>{
+        candidatos.splice(i,1);
+        renderCandRows();
+      });
+      row.appendChild(rm);
+    }
+    candRowsEl.appendChild(row);
+  });
+}
+document.getElementById('addCand').addEventListener('click', ()=>{
+  candidatos.push('');
+  renderCandRows();
+});
+document.getElementById('applyCand').addEventListener('click', ()=>{
+  saveCand();
+  renderRitual();
+});
+
+function nameList(){
+  const names = candidatos.map(n=>n.trim()).filter(Boolean);
+  if(names.length===0) return null;
+  if(names.length===1) return names[0];
+  return names.slice(0,-1).join(', ') + ' y ' + names[names.length-1];
+}
+
+/* Motor de adaptación singular/plural sobre el texto literal del guión.
+   No cambia palabras del ritual: solo resuelve las formas "(s)/(es)/(n)/(los)/…"
+   que el propio guión ya trae para marcar la variante según el número de candidatos,
+   y sustituye los espacios en blanco reservados para el/los nombre(s). */
+function adaptText(raw, n, forQuien){
+  let s = raw;
+  const list = nameList();
+  const single = n<=1;
+
+  // Sustitución de nombres
+  if(s.includes('[[NOMBRES]]')){
+    s = s.replaceAll('[[NOMBRES]]', list ? list : '_______________');
+  }
+  if(s.includes('[[YO]]')){
+    if(list && single) s = s.replaceAll('[[YO]]', candidatos.map(c=>c.trim()).filter(Boolean)[0]);
+    else s = s.replaceAll('[[YO]]', '_________ (cada candidato dice su nombre)');
+  }
+  if(s.includes('[[QPROFANO]]')){
+    let label;
+    if(single) label = list ? `Profano — ${list}` : 'Profano';
+    else label = list ? `Profanos — ${list}` : 'Profanos';
+    s = s.replaceAll('[[QPROFANO]]', label);
+  }
+
+  // Pares especiales de dos palabras (deben resolverse antes que la regla genérica)
+  const pares = [
+    [/Prof∴\s?\(PProf∴\)/g, 'Prof∴', 'PProf∴'],
+    [/Apr∴\s?\(AApr∴\)/g, 'Apr∴', 'AApr∴'],
+    [/M∴\s?\(MM∴\)/g, 'M∴', 'MM∴'],
+    [/H∴\s?\(HH∴\)/g, 'H∴', 'HH∴'],
+    [/al\s?\(los\)/gi, 'al', 'a los'],
+    [/el\s?\(los\)/gi, 'el', 'los'],
+    [/un\s?\(os\)/gi, 'un', 'unos'],
+    [/un\s?\(unos\)/gi, 'un', 'unos'],
+    [/vos\s?\(otros\)/gi, 'vos', 'vosotros'],
+    [/él\s?\(ellos\)/gi, 'él', 'ellos'],
+    [/este\s?\(estos\)/gi, 'este', 'estos'],
+    [/\(Responde\/n\)/g, '(Responde)', '(Responden)'],
+  ];
+  pares.forEach(([re, sg, pl])=>{
+    s = s.replace(re, (match)=>{
+      const isCap = /^[A-ZÁÉÍÓÚÑ]/.test(match);
+      let val = single ? sg : pl;
+      if(isCap) val = val.charAt(0).toUpperCase() + val.slice(1);
+      return val;
+    });
+  });
+
+  // Reglas genéricas: palabra(s) / palabra(es) / palabra(n)
+  s = s.replace(/([A-Za-zÀ-ÿ]+)\(s\)/g, (m,w)=> single ? w : w+'s');
+  s = s.replace(/([A-Za-zÀ-ÿ]+)\(es\)/g, (m,w)=> single ? w : w+'es');
+  s = s.replace(/([A-Za-zÀ-ÿ]+)\(n\)/g, (m,w)=> single ? w : w+'n');
+
+  return s;
+}
+
+/* ---------- Render del ritual ---------- */
+const ritualEl = document.getElementById('ritual');
+function renderRitual(){
+  ritualEl.innerHTML = '';
+  const n = candidatos.map(c=>c.trim()).filter(Boolean).length || 1;
+  FASES.forEach(fase=>{
+    const sec = document.createElement('section');
+    sec.className = 'fase';
+    sec.id = fase.id;
+    sec.innerHTML = `<h2>${fase.titulo}</h2><div class="fase-body"></div>`;
+    const body = sec.querySelector('.fase-body');
+    fase.items.forEach(item=>{
+      if(item.t === 'sub'){
+        const d = document.createElement('div');
+        d.className = 'subfase';
+        d.textContent = item.x;
+        body.appendChild(d);
+        return;
+      }
+      const div = document.createElement('div');
+      div.className = 'linea' + (item.t==='a' ? ' accion' : '');
+      div.dataset.roles = item.r.join(',');
+      const mainRole = item.r[0];
+      div.style.setProperty('--c', `var(--${mainRole})`);
+      const quienTxt = item.t==='a' ? (item.r.map(rc=>ROLEMAP[rc]).join(' / ')) : adaptText(item.q, n, true);
+      const textoTxt = adaptText(item.x, n, false);
+      const locHtml = item.loc ? `<span class="loc">${item.loc}</span>` : '';
+      div.innerHTML = `${locHtml}<span class="quien">${item.t==='a' ? '⚙ ' : ''}${quienTxt}</span><div class="texto">${textoTxt}</div>`;
+      body.appendChild(div);
+    });
+    ritualEl.appendChild(sec);
+  });
+  applyHighlight();
+}
+
+function applyHighlight(){
+  document.querySelectorAll('.linea').forEach(el=>{
+    const roles = el.dataset.roles.split(',');
+    const match = roles.some(r=>selected.has(r));
+    el.classList.toggle('destacado', match && selected.size>0);
+  });
+}
+
+loadSel();
+loadCand();
+renderCandRows();
+renderRitual();
+
+/* ---------- Barra de puestos: se repliega al bajar, reaparece al subir ---------- */
+const rolebarEl = document.getElementById('rolebar');
+function fitRolebarSpace(){
+  document.body.style.paddingTop = (rolebarEl.offsetHeight + 4) + 'px';
+}
+window.addEventListener('resize', fitRolebarSpace);
+fitRolebarSpace();
+
+let lastY = window.scrollY;
+let ticking = false;
+window.addEventListener('scroll', ()=>{
+  if(!ticking){
+    window.requestAnimationFrame(()=>{
+      const y = window.scrollY;
+      if(y > lastY && y > 40){
+        rolebarEl.classList.add('hide'); // bajando: se repliega
+      } else if(y < lastY){
+        rolebarEl.classList.remove('hide'); // subiendo: reaparece
+      }
+      lastY = y;
+      updateProgress();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, {passive:true});
+
+/* ---------- Barra y porcentaje de avance ---------- */
+const progressBarEl = document.getElementById('progressBar');
+const progressLabelEl = document.getElementById('progressLabel');
+function currentFaseTitulo(){
+  const secs = document.querySelectorAll('section.fase');
+  let actual = FASES[0] ? FASES[0].titulo : '';
+  const refY = 120;
+  secs.forEach(s=>{
+    const r = s.getBoundingClientRect();
+    if(r.top <= refY) actual = s.querySelector('h2').textContent;
+  });
+  return actual;
+}
+function updateProgress(){
+  const doc = document.documentElement;
+  const scrollable = doc.scrollHeight - doc.clientHeight;
+  const pct = scrollable>0 ? Math.min(100, Math.max(0, Math.round((window.scrollY/scrollable)*100))) : 0;
+  progressBarEl.style.width = pct + '%';
+  progressLabelEl.textContent = pct + '% — ' + currentFaseTitulo();
+}
+window.addEventListener('load', ()=>{ fitRolebarSpace(); updateProgress(); });
+updateProgress();
+
+/* ---------- Service Worker (permite instalar como app) ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Ritual de Iniciación - Primer Grado",
+  "short_name": "Iniciación 1er Gr.",
+  "description": "Ritual de Iniciación - Primer Grado - Resp. Log. Simb. Hermes No. 49",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5f2",
+  "theme_color": "#3a2e1a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
